@@ -1,5 +1,5 @@
 """P4 round 8 (CPU): decision contamination of the local map at its own scale, regression estimate.  For the widths chosen
-in round 7 (9 bins at 15 dB, 5 at 20 dB), the local map from the decision residual against the one from the true-data
+in round 7 (v22: 9 bins at 15 dB, 3 at 20 dB), the local map from the decision residual against the one from the true-data
 residual, per bin, frame and receive antenna: mean, RMSE and 5/95th percentiles of the level ratio in dB and the
 correlation of log levels, for all frames and split by whether the first pass had any bit error.  Same paired frames.
   python p4_r8_cpu.py OUT.json"""
@@ -11,7 +11,7 @@ from otfs5.evaluate import load_net
 from otfs5.layouts import get_layout
 from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario
 from otfs5.uncertainty import spec
-import os; dev = os.environ.get('OTFS_DEV', 'cuda'); torch.set_num_threads(int(os.environ.get('OTFS_THREADS', '12'))); R = '__OTFS_ROOT__/runs_v21'; P = '__OTFS_ROOT__/paths'; N, M = 64, 128
+import os; dev = os.environ.get('OTFS_DEV', 'cuda'); torch.set_num_threads(int(os.environ.get('OTFS_THREADS', '12'))); R = '__OTFS_ROOT__/runs_v22'; P = '__OTFS_ROOT__/paths'; N, M = 64, 128
 LAMS = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0)
 LAMS_ON = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)
 WS = (0, 1, 2, 4)
@@ -77,7 +77,7 @@ def offline_spec(scen, snr, est, nb=16):
         d = scen.draw(64, g, snr=snr); sp = sp + spec(estimate(est, d, b) - d['H']) / nb
     return sp
 
-WSEL = {15.0: 9, 20.0: 5}
+WSEL = {15.0: 9, 20.0: 3}                                  # v22 round-7 selection (16384 frames)
 res = {}
 scens = {'test': Scenario(PathBank(P, TRAIN_CITIES, 'test', device=dev), link, (30.0, 500.0)),
          'unseen': Scenario(PathBank(P, UNSEEN_CITIES, 'all', device=dev), link, (30.0, 500.0))}

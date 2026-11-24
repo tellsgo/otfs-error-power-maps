@@ -20,4 +20,4 @@ for sp, cities, part in (('test', TRAIN_CITIES, 'test'), ('unseen', UNSEEN_CITIE
                    frac_bins_share3_above_1pct=(e[:, 2] > 0.01).float().mean().item(),
                    frac_bins_share4_above_1pct=(e[:, 3] > 0.01).float().mean().item())
     print(sp, {k: ([round(x, 4) for x in v] if isinstance(v, list) else round(v, 4)) for k, v in res[sp].items()}, flush=True)
-json.dump(res, open('__OTFS_ROOT__/results/v21/rank_stats.json', 'w'), indent=1)
+json.dump(res, open('__OTFS_ROOT__/results/v22/rank_stats.json', 'w'), indent=1)

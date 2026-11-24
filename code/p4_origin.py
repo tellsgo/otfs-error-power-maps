@@ -7,7 +7,7 @@ sys.path.insert(0, '__OTFS_ROOT__/code')
 from otfs5.sim import *; from otfs5.anchor import AnchorBank; from otfs5.layouts import get_layout
 from otfs5.evaluate import load_net; from otfs5.diffusion import *; from otfs5.uncertainty import spec
 dev = os.environ.get('OTFS_DEV', 'cuda'); link = Link(layout=get_layout('std'), data_tx=(0,)); anc = AnchorBank(link, 'std', speed_range=(30.0, 800.0))
-rn, rsc, _ = load_net('__OTFS_ROOT__/runs_v21/reg_std_ss_v800/best.pt')
+rn, rsc, _ = load_net('__OTFS_ROOT__/runs_v22/reg_std_ss_v800/best.pt')
 tr = Scenario(PathBank('__OTFS_ROOT__/paths', TRAIN_CITIES, 'train', device=dev), link, (30.0, 500.0))
 N, M, km, lm = 64, 128, link.layout.kmax, link.layout.lmax
 W = torch.zeros(N, M, device=dev); W[[k % N for k in range(-km, km + 1)], :lm + 1] = 1
@@ -27,4 +27,4 @@ for snr in (10.0, 20.0):
                     row0_col0_share=float((m[0, :].sum() + m[:, 0].sum() - m[0, 0]) / m.sum()))
     res[f'snr{snr:g}'] = r
     print(snr, {k: {a: round(b, 3) for a, b in v.items()} for k, v in r.items()}, flush=True)
-json.dump(res, open('__OTFS_ROOT__/results/v21/p4_origin.json', 'w'), indent=1)
+json.dump(res, open('__OTFS_ROOT__/results/v22/p4_origin.json', 'w'), indent=1)

@@ -16,11 +16,11 @@ from otfs5.evaluate import load_net
 from otfs5.layouts import get_layout
 from otfs5.sim import TRAIN_CITIES, UNSEEN_CITIES, Link, PathBank, Scenario
 from otfs5.uncertainty import spec
-dev = os.environ.get('OTFS_DEV', 'cuda'); R = '__OTFS_ROOT__/runs_v21'; P = '__OTFS_ROOT__/paths'; N, M = 64, 128
+dev = os.environ.get('OTFS_DEV', 'cuda'); R = '__OTFS_ROOT__/runs_v22'; P = '__OTFS_ROOT__/paths'; N, M = 64, 128
 LAMS = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0)
 import sys
 NB_TEST = int(sys.argv[1]) if len(sys.argv) > 1 else 32          # batches of 64 test frames
-OUT = sys.argv[2] if len(sys.argv) > 2 else '__OTFS_ROOT__/results/v21/p4_r4.json'
+OUT = sys.argv[2] if len(sys.argv) > 2 else '__OTFS_ROOT__/results/v22/p4_r4.json'
 link = Link(layout=get_layout('std'), data_tx=(0,)); anc = AnchorBank(link, 'std', speed_range=(30.0, 800.0))
 rn, rsc, _ = load_net(f'{R}/reg_std_ss_v800/best.pt')
 Ep = link.layout.Ep; wmask = link.window_mask(dev)[None, None]
