@@ -2,7 +2,7 @@
 
 Code for the paper of the same title (under review). The preprint link will be added here.
 
-Learned MIMO-OTFS channel estimators are judged by mean squared error, while detectors model their error with at most one scalar power. On ray-traced 4x4 links that carry one data stream, the error power of regression, diffusion and linear estimators concentrates on one row through the origin of the two-dimensional Fourier plane, and this location carries over to an unseen city. An offline error map measured on the training cities lowers the bit error rate against the tuned scalar model, and a label-free map measured on each frame from the first-pass equalization residual lowers it further, without true channels during detection.
+Learned MIMO-OTFS channel estimators are judged by mean squared error, while detectors model their error with at most one scalar power. On ray-traced 4x4 links that carry one data stream, the error power of regression, diffusion and linear estimators concentrates on two adjacent rows of the two-dimensional Fourier plane, the zero-frequency row and row +1, and this location carries over to an unseen city. An offline error map measured on the training cities lowers the bit error rate against the tuned scalar model, and a label-free map measured on each frame from the first-pass equalization residual lowers it further, without true channels during detection.
 
 ## Contents
 
